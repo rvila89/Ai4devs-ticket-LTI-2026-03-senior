@@ -26,6 +26,9 @@ Este es un ATS (Applicant Tracking System) para reclutadores. Estructura monorep
   - Éxito: `{ success: true, data: {...} }`
   - Error: `{ success: false, error: { message: string, details?: any } }`
 
+## Estilo de funciones (TypeScript / JavaScript)
+- Preferir **arrow functions** con `const` en backend y frontend para componentes, handlers, middlewares, servicios y utilidades. Las reglas detalladas están en `backend.mdc` y `frontend.mdc`.
+
 ## Convenciones de Nombres de Archivos
 - Archivos del backend: `kebab-case.ts` (ej: `candidate-controller.ts`)
 - Componentes del frontend: `PascalCase.tsx` (ej: `CandidateForm.tsx`)

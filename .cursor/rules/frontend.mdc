@@ -8,6 +8,7 @@ alwaysApply: false
 
 ## Componentes
 - Solo componentes funcionales con hooks (no class components)
+- Definir componentes y handlers como **arrow functions** asignadas a `const` (ej: `export const CandidateForm = () => { ... }`, `const handleSubmit = async () => { ... }`). Evitar `function Component() { ... }` salvo restricción del entorno
 - Mantener formularios controlados con gestión de estado adecuada
 - Mostrar estados de carga durante todas las operaciones asíncronas
 - Manejar todos los estados de error con mensajes amigables para el usuario

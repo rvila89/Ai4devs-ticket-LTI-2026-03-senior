@@ -8,6 +8,7 @@ alwaysApply: false
 
 ## General
 - Usar nombres de test descriptivos en **español** (ej: `debe rechazar archivos mayores de 5 MB`)
+- En código de test, usar **arrow functions** en callbacks (`it('...', async () => { ... })`, helpers `const arrange = () => { ... }`)
 - Una aserción por test cuando sea posible
 - Testear tanto el happy path como los casos de error
 

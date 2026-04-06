@@ -7,7 +7,8 @@ alwaysApply: false
 # Reglas de Backend (Express + TypeScript + Prisma)
 
 ## Organización del Código
-- Organizar el código en: `routes/`, `controllers/`, `services/`, `middlewares/`, `validators/`
+- Organizar el código en: `routes/`, `controllers/`, `services/`, `middlewares/`, `validators/`, `types/`
+- Tipos compartidos (DTOs de entrada/salida, formas de API): archivos `*.types.ts` en `types/` (ej: `types/candidate.types.ts`); evitar duplicar la misma forma en controller y service
 - Cada archivo de rutas define solo rutas y delega la lógica a los controllers
 - Los controllers manejan request/response; la lógica de negocio va en services
 - Los validators son archivos separados usando `express-validator` o `zod`
@@ -16,6 +17,7 @@ alwaysApply: false
 - Usar modo strict
 - Definir interfaces/types para los bodies de request y las formas de response
 - Usar async/await con try-catch; nunca dejar promesas sin manejar
+- **Funciones:** definir funciones con **arrow functions** asignadas a `const` (`export const crear = async () => { ... }`, `const aux = () => { ... }`). No usar `function foo() { ... }` salvo requisito técnico excepcional (p. ej. decoradores que exijan declaración tradicional).
 
 ## Prisma
 - Los modelos usan nombres de campos en camelCase
