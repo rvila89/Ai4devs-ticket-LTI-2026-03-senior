@@ -18,3 +18,24 @@ model User {
   email String  @unique
   name  String?
 }
+
+model Candidate {
+  id       Int      @id @default(autoincrement())
+  /// PII: Nombre del candidato
+  firstName String
+  /// PII: Apellidos del candidato
+  lastName  String
+  /// PII: Dirección de correo electrónico del candidato
+  email     String   @unique
+  /// PII: Número de teléfono del candidato
+  phone     String?
+  /// PII: Dirección postal del candidato
+  address   String?
+  education       Json?
+  workExperience  Json?
+  /// PII: Ruta interna del CV en el servidor (no exponer al cliente)
+  cvFilePath   String?
+  cvFileName   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
