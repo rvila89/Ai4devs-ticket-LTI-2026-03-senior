@@ -1,0 +1,69 @@
+---
+description: Reglas de diseño UI con Tailwind CSS
+globs: ["frontend/**/*.tsx", "frontend/**/*.ts", "frontend/**/*.css"]
+alwaysApply: false
+---
+
+# Reglas de Diseño UI (Tailwind CSS)
+
+## Stack de UI
+- **Tailwind CSS** para todo el estilo visual
+- Componentes React nativos (no usar librerías de componentes externas)
+- Iconos: emojis o SVGs inline si se necesitan, no instalar librerías de iconos
+
+## Idioma
+- Todo el texto de interfaz visible al usuario debe estar **en español** (títulos, botones, mensajes de error, ayudas contextuales).
+
+## Dirección Estética
+Diseño profesional, limpio y moderno orientado a producto SaaS B2B:
+- Fondo de la aplicación: `bg-gray-50` o `bg-white`
+- Textos principales: `text-gray-900`, secundarios: `text-gray-500`
+- Color de acento para CTAs y acciones principales: `bg-indigo-600 hover:bg-indigo-700 text-white`
+- Color de error/destructivo: `text-red-600`, `border-red-500`, `bg-red-50`
+- Color de éxito: `text-green-600`, `bg-green-50`
+- Bordes: `border border-gray-300` sutiles
+- Sombras: `shadow-sm` en cards, `shadow-md` solo en modales o elementos elevados
+- Esquinas: `rounded-lg` en cards y contenedores, `rounded-md` en inputs y botones
+
+## Tipografía
+- Usar la fuente por defecto de Tailwind (system font stack)
+- Títulos de página: `text-2xl font-bold text-gray-900`
+- Títulos de sección: `text-lg font-semibold text-gray-900`
+- Texto de body: `text-sm text-gray-700`
+- Labels de formulario: `text-sm font-medium text-gray-700`
+- Texto de ayuda/placeholder: `text-sm text-gray-400`
+
+## Layout y Espaciado
+- Contenedor de formularios: `max-w-4xl mx-auto`
+- Espaciado entre secciones: `space-y-6`
+- Espaciado entre campos: `space-y-4` o `gap-4` en grids
+- Padding de página: `p-6` en desktop, `p-4` en móvil
+- Grid responsive para campos cortos: `grid grid-cols-1 md:grid-cols-2 gap-4`
+
+## Componentes Comunes (patrones Tailwind)
+
+### Botón primario
+`bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed`
+
+### Input de formulario
+`w-full rounded-md border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500`
+
+### Input con error
+Añadir: `border-red-500 focus:ring-red-500 focus:border-red-500`
+
+### Card/contenedor de sección
+`bg-white rounded-lg border border-gray-200 shadow-sm`
+
+### Mensaje de error inline
+`text-sm text-red-600 mt-1`
+
+### Toast/notificación
+Posición: `fixed top-4 right-4 z-50`
+Éxito: `bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 shadow-md`
+Error: `bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 shadow-md`
+
+## Lo que NUNCA hacer
+- No usar colores inline con style={{ }}, siempre clases de Tailwind
+- No instalar librerías de componentes UI (shadcn, Material UI, Chakra, etc.)
+- No usar `!important`
+- No hardcodear colores hex, usar la paleta de Tailwind

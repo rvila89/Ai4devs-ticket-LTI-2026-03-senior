@@ -1,0 +1,42 @@
+---
+description: Reglas de seguridad obligatorias para toda generación de código en este proyecto ATS
+globs: []
+alwaysApply: true
+---
+
+# Reglas de Seguridad (OBLIGATORIAS)
+
+Estas reglas aplican a TODO el código generado en este proyecto. No son negociables.
+
+## Manejo de Inputs
+- NUNCA confiar en los datos del cliente. Siempre validar y sanitizar en el servidor.
+- Sanitizar todos los string inputs: trim de espacios, escape de entidades HTML
+- Validar formato de email en el servidor con regex adecuada o librería de validación
+- Para teléfonos, aceptar solo dígitos, espacios, guiones, signo más y paréntesis
+
+## Seguridad en Subida de Archivos
+- Aceptar SOLO archivos PDF y DOCX
+- Validar el MIME type real en el servidor (no solo la extensión del archivo)
+- Limitar el tamaño de archivo a 5MB máximo
+- Almacenar archivos subidos FUERA del directorio public/static
+- Renombrar archivos subidos usando UUID v4 (nunca usar el nombre original para almacenamiento)
+- Guardar el nombre original del archivo en la base de datos solo para mostrarlo al usuario
+- Nunca ejecutar ni servir archivos subidos directamente
+
+## Seguridad HTTP
+- Usar middleware `helmet` para cabeceras HTTP seguras
+- Configurar CORS para permitir solo el origen del frontend (desde variable de entorno FRONTEND_URL)
+- Usar `express-rate-limit` en endpoints de mutación (POST, PUT, DELETE)
+- En producción, forzar HTTPS
+
+## Respuestas de Error
+- Nunca filtrar estructura de base de datos, detalles de queries ni rutas internas de archivos
+- Nunca exponer stack traces al cliente en producción
+- Usar formato de error consistente: `{ success: false, error: { message: string } }`
+- El contenido de `error.message` (y textos equivalentes) debe estar **en español** para el usuario final
+
+## Privacidad de Datos (Consciencia RGPD)
+- Los datos de candidatos (nombre, email, teléfono, dirección) son PII (datos personales identificables)
+- Recopilar solo lo estrictamente necesario
+- Documentar campos PII en el schema de Prisma con comentarios `///`
+- Las rutas internas de archivos (cvFilePath) NUNCA deben incluirse en respuestas de la API al cliente

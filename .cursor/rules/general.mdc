@@ -1,0 +1,38 @@
+---
+description: Arquitectura general y convenciones del proyecto ATS de reclutamiento
+globs: []
+alwaysApply: true
+---
+
+# ATS Sistema de Reclutamiento — Reglas Generales
+
+## Descripción del Proyecto
+Este es un ATS (Applicant Tracking System) para reclutadores. Estructura monorepo:
+- **Frontend:** React 18 con Create React App (react-scripts), TypeScript, Tailwind CSS, shadcn/ui. Ubicado en `/frontend`
+- **Backend:** Node.js + Express + TypeScript, ubicado en `/backend`
+- **Base de datos:** PostgreSQL gestionada con Prisma ORM
+- **Subida de archivos:** Gestionada con Multer (solo PDF y DOCX)
+
+## Idioma (mensajes al usuario)
+- **Español** para todo lo que vea o entienda el usuario final: textos de UI, mensajes en respuestas de API (`error.message`, validaciones, toasts, etiquetas, placeholders, correos transaccionales si los hay).
+- Los **nombres de campos** en JSON pueden seguir en inglés (`firstName`, `email`, etc.) por convención técnica; los **textos descriptivos** asociados deben estar en español.
+- Comentarios en código, nombres de variables internas y mensajes de **commit** pueden seguir el criterio del equipo (habitualmente inglés).
+
+## Principios de Arquitectura
+- Diseño RESTful con separación clara: routes → controllers → services
+- Prisma es la fuente única de verdad para el modelo de datos
+- La validación debe ocurrir TANTO en el cliente como en el servidor
+- Todas las respuestas de la API siguen una forma consistente:
+  - Éxito: `{ success: true, data: {...} }`
+  - Error: `{ success: false, error: { message: string, details?: any } }`
+
+## Convenciones de Nombres de Archivos
+- Archivos del backend: `kebab-case.ts` (ej: `candidate-controller.ts`)
+- Componentes del frontend: `PascalCase.tsx` (ej: `CandidateForm.tsx`)
+- Hooks del frontend: `camelCase.ts` con prefijo `use` (ej: `useCandidateForm.ts`)
+- Archivos de test: `*.test.ts` / `*.test.tsx` junto al archivo fuente
+
+## Convenciones de Git
+- Mensajes de commit: `type(scope): descripción` (ej: `feat(backend): add candidate creation endpoint`)
+- Tipos: feat, fix, refactor, test, docs, chore
+- Un cambio lógico por commit

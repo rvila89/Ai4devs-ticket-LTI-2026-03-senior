@@ -1,0 +1,38 @@
+---
+description: Estándares de código backend para Express + TypeScript + Prisma
+globs: ["backend/**/*.ts"]
+alwaysApply: false
+---
+
+# Reglas de Backend (Express + TypeScript + Prisma)
+
+## Organización del Código
+- Organizar el código en: `routes/`, `controllers/`, `services/`, `middlewares/`, `validators/`
+- Cada archivo de rutas define solo rutas y delega la lógica a los controllers
+- Los controllers manejan request/response; la lógica de negocio va en services
+- Los validators son archivos separados usando `express-validator` o `zod`
+
+## TypeScript
+- Usar modo strict
+- Definir interfaces/types para los bodies de request y las formas de response
+- Usar async/await con try-catch; nunca dejar promesas sin manejar
+
+## Prisma
+- Los modelos usan nombres de campos en camelCase
+- Siempre incluir timestamps `createdAt` y `updatedAt`
+- Usar constraints `@unique` donde la lógica de negocio lo requiera
+- Añadir comentarios `///` para marcar campos que contienen PII
+- Todas las migraciones deben tener nombre descriptivo: `npx prisma migrate dev --name descripcion-del-cambio`
+- Nunca modificar archivos de migración una vez aplicados
+- Usar campos JSON solo cuando la estructura sea genuinamente flexible
+
+## Manejo de Errores
+- Usar un middleware centralizado de manejo de errores como último middleware de la cadena
+- En NODE_ENV=development: loguear stack traces completos en consola
+- En NODE_ENV=production: devolver solo mensajes genéricos, loguear detalles solo en el servidor
+- Nunca exponer estructura de base de datos, detalles de queries ni rutas de archivos en las respuestas de error
+- Los mensajes incluidos en las respuestas HTTP al cliente (`message`, textos de validación, límites de peticiones, errores de subida) deben estar **en español**
+
+## Variables de Entorno
+- Usar variables de entorno para TODA la configuración (DB URL, CORS origin, límites de subida)
+- Nunca hardcodear secrets, URLs ni valores de configuración

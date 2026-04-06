@@ -1,0 +1,24 @@
+---
+description: Estándares y convenciones de testing
+globs: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"]
+alwaysApply: false
+---
+
+# Reglas de Testing
+
+## General
+- Usar nombres de test descriptivos en **español** (ej: `debe rechazar archivos mayores de 5 MB`)
+- Una aserción por test cuando sea posible
+- Testear tanto el happy path como los casos de error
+
+## Tests de Backend
+- Tests unitarios para validators y services
+- Tests de integración para endpoints de la API (testear el ciclo completo request/response)
+- Testear casos de rechazo de validación: campos faltantes, email inválido, tipo de archivo incorrecto, archivo sobredimensionado
+- Testear que email duplicado devuelve 409, no 500
+
+## Tests de Frontend
+- Tests de componente para flujos de validación y envío de formularios
+- Testear que los campos obligatorios impiden el envío cuando están vacíos
+- Testear que los estados de carga aparecen durante operaciones asíncronas
+- Testear que los mensajes de error se renderizan cuando falla el envío

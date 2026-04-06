@@ -1,0 +1,40 @@
+---
+description: Estándares de código frontend para React
+globs: ["frontend/**/*.tsx", "frontend/**/*.ts", "frontend/**/*.css"]
+alwaysApply: false
+---
+
+# Reglas de Frontend (React)
+
+## Componentes
+- Solo componentes funcionales con hooks (no class components)
+- Mantener formularios controlados con gestión de estado adecuada
+- Mostrar estados de carga durante todas las operaciones asíncronas
+- Manejar todos los estados de error con mensajes amigables para el usuario
+- Toda la **copy visible** (títulos, labels, ayudas, botones, errores inline, textos de estado vacío) debe estar **en español**
+
+## Formularios
+- Validar inputs en el cliente antes del envío (mejora de UX únicamente, NO es frontera de seguridad)
+- Mostrar mensajes de error inline debajo de los campos inválidos (en español, coherentes con los del backend cuando aplique)
+- Deshabilitar el botón de submit durante el envío
+- Limpiar el formulario tras un envío exitoso
+
+## Diseño Responsive
+- Enfoque mobile-first
+- Usar breakpoints responsive de forma consistente
+- Probar en viewports de móvil y desktop
+
+## Accesibilidad
+- Todos los inputs deben tener labels asociados con htmlFor
+- Mensajes de error vinculados a campos con aria-describedby
+- Los elementos interactivos deben tener indicadores de focus visibles
+- Usar role="alert" para mensajes de estado dinámicos
+
+## Seguridad
+- NUNCA almacenar PII en localStorage ni sessionStorage
+- La URL de la API debe venir de variables de entorno (REACT_APP_API_URL), nunca hardcodeada
+- La validación client-side es solo UX; asumir siempre que el backend revalida
+
+## Gestión de Estado
+- Preferir estado local del componente para datos de formulario
+- Elevar estado solo cuando sea genuinamente necesario por componentes hermanos
